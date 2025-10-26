@@ -1,0 +1,67 @@
+post:
+  summary: Create a comment
+  description: Add a comment to a post (requires authentication)
+  tags:
+    - Comments
+  security:
+    - bearerAuth: []
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          type: object
+          required:
+            - content
+            - postId
+          properties:
+            content:
+              type: string
+              example: Great post! Thanks for sharing.
+              minLength: 1
+              maxLength: 1000
+            postId:
+              type: string
+              example: 65c20ac6b81d20345f8e37a7
+              description: ID of the post to comment on
+  responses:
+    '201':
+      description: Comment created successfully
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              status:
+                type: string
+                example: success
+              message:
+                type: string
+                example: Comment added successfully
+              data:
+                $ref: '../../components/schemas/Comment.yaml'
+    '400':
+      description: Bad request - Invalid input
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/Error.yaml'
+    '401':
+      description: Unauthorized
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/Error.yaml'
+    '404':
+      description: Post not found
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              status:
+                type: string
+                example: error
+              message:
+                type: string
+                example: Post not found

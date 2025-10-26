@@ -1,0 +1,88 @@
+post:
+  summary: Register a new user
+  description: Create a new user account with the provided information
+  tags:
+    - Auth
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          type: object
+          required:
+            - firstname
+            - lastname
+            - username
+            - email
+            - password
+            - state
+            - country
+          properties:
+            firstname:
+              type: string
+              example: Temitope
+              minLength: 2
+            lastname:
+              type: string
+              example: Joshua
+              minLength: 2
+            username:
+              type: string
+              example: temmydev
+              minLength: 3
+            email:
+              type: string
+              format: email
+              example: temitope@example.com
+            password:
+              type: string
+              format: password
+              example: StrongPass123
+              minLength: 6
+            state:
+              type: string
+              example: Osun
+            country:
+              type: string
+              example: Nigeria
+  responses:
+    '201':
+      description: User registered successfully
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              status:
+                type: string
+                example: success
+              message:
+                type: string
+                example: User registered successfully
+              data:
+                type: object
+                properties:
+                  user:
+                    $ref: '../../components/schemas/User.yaml'
+                  token:
+                    type: string
+                    example: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+    '400':
+      description: Bad request - Invalid input data
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/Error.yaml'
+    '409':
+      description: Conflict - User already exists
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              status:
+                type: string
+                example: error
+              message:
+                type: string
+                example: User with this email already exists

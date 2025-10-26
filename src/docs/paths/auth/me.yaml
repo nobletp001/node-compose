@@ -1,0 +1,33 @@
+get:
+  summary: Get current user profile
+  description: Retrieve the authenticated user's profile information
+  tags:
+    - Auth
+  security:
+    - bearerAuth: []
+  responses:
+    '200':
+      description: User profile retrieved successfully
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              status:
+                type: string
+                example: success
+              data:
+                $ref: '../../components/schemas/User.yaml'
+    '401':
+      description: Unauthorized - Invalid or missing token
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              status:
+                type: string
+                example: error
+              message:
+                type: string
+                example: Unauthorized. Please login

@@ -1,0 +1,21 @@
+type: object
+properties:
+  status:
+    type: string
+    example: error
+    enum:
+      - error
+      - fail
+  message:
+    type: string
+    example: An error occurred
+  errors:
+    type: array
+    description: Validation errors (if applicable)
+    items:
+      type: object
+      properties:
+        field:
+          type: string
+        message:
+          type: string

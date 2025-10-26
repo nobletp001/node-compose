@@ -1,0 +1,43 @@
+type: object
+required:
+  - content
+  - postId
+  - authorId
+properties:
+  _id:
+    type: string
+    example: 65c20ac6b81d20345f8e37a9
+    description: Unique identifier for the comment
+  content:
+    type: string
+    example: Great post! Thanks for sharing.
+    minLength: 1
+    maxLength: 1000
+  postId:
+    type: string
+    example: 65c20ac6b81d20345f8e37a7
+    description: Reference to the post being commented on
+  authorId:
+    type: string
+    example: 65c20ac6b81d20345f8e37a8
+    description: Reference to the user who created the comment
+  author:
+    type: object
+    description: Populated author information
+    properties:
+      _id:
+        type: string
+      firstname:
+        type: string
+      lastname:
+        type: string
+      username:
+        type: string
+  createdAt:
+    type: string
+    format: date-time
+    example: 2024-01-15T10:30:00Z
+  updatedAt:
+    type: string
+    format: date-time
+    example: 2024-01-15T10:30:00Z

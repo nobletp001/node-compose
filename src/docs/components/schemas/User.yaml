@@ -1,0 +1,54 @@
+type: object
+required:
+  - firstname
+  - lastname
+  - username
+  - email
+  - password
+  - state
+  - country
+properties:
+  _id:
+    type: string
+    example: 65c20ac6b81d20345f8e37a9
+    description: Unique identifier for the user
+  firstname:
+    type: string
+    example: Temitope
+    minLength: 2
+    maxLength: 50
+  lastname:
+    type: string
+    example: Joshua
+    minLength: 2
+    maxLength: 50
+  username:
+    type: string
+    example: temmydev
+    minLength: 3
+    maxLength: 30
+    pattern: '^[a-zA-Z0-9_]+$'
+  email:
+    type: string
+    format: email
+    example: temitope@example.com
+  password:
+    type: string
+    format: password
+    example: StrongPass123
+    minLength: 6
+    description: User password (hashed in database)
+  state:
+    type: string
+    example: Osun
+  country:
+    type: string
+    example: Nigeria
+  createdAt:
+    type: string
+    format: date-time
+    example: 2024-01-15T10:30:00Z
+  updatedAt:
+    type: string
+    format: date-time
+    example: 2024-01-15T10:30:00Z

@@ -1,0 +1,65 @@
+post:
+  summary: Login user
+  description: Authenticate user and receive access token
+  tags:
+    - Auth
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          type: object
+          required:
+            - email
+            - password
+          properties:
+            email:
+              type: string
+              format: email
+              example: temitope@example.com
+            password:
+              type: string
+              format: password
+              example: StrongPass123
+  responses:
+    '200':
+      description: Login successful
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              status:
+                type: string
+                example: success
+              message:
+                type: string
+                example: Login successful
+              data:
+                type: object
+                properties:
+                  user:
+                    $ref: '../../components/schemas/User.yaml'
+                  token:
+                    type: string
+                    example: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+                    description: JWT access token
+    '400':
+      description: Bad request - Missing required fields
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/Error.yaml'
+    '401':
+      description: Unauthorized - Invalid credentials
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              status:
+                type: string
+                example: error
+              message:
+                type: string
+                example: Invalid email or password

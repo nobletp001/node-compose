@@ -1,0 +1,54 @@
+type: object
+required:
+  - title
+  - content
+  - authorId
+properties:
+  _id:
+    type: string
+    example: 65c20ac6b81d20345f8e37a9
+    description: Unique identifier for the post
+  title:
+    type: string
+    example: My First Blog Post
+    minLength: 3
+    maxLength: 200
+  content:
+    type: string
+    example: This is the content of my blog post...
+    minLength: 10
+  authorId:
+    type: string
+    example: 65c20ac6b81d20345f8e37a8
+    description: Reference to the user who created the post
+  author:
+    type: object
+    description: Populated author information
+    properties:
+      _id:
+        type: string
+      firstname:
+        type: string
+      lastname:
+        type: string
+      username:
+        type: string
+  likes:
+    type: array
+    items:
+      type: string
+    description: Array of user IDs who liked the post
+  likesCount:
+    type: integer
+    example: 42
+  commentsCount:
+    type: integer
+    example: 15
+  createdAt:
+    type: string
+    format: date-time
+    example: 2024-01-15T10:30:00Z
+  updatedAt:
+    type: string
+    format: date-time
+    example: 2024-01-15T10:30:00Z
